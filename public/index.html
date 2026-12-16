@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I.EVO Secret Santa</title>
+  <meta name="theme-color" content="#0b2f33">
+  <meta property="og:title" content="I.EVO Secret Santa">
+  <meta property="og:description" content="Write your wish list, draw one colleague, find them a gift between ₹500 and ₹1,000.">
+  <meta property="og:image" content="{{BASE}}/preview.jpg">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/elsie-swash-caps-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <svg id="skyline" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="sleigh" aria-hidden="true"></div>
+    <nav><span class="brand">I.EVO</span><a href="#open">Open my page</a></nav>
+    <div class="hero-text">
+      <h1 class="foil">Be somebody’s Secret Santa</h1>
+      <p>Tell us what you like. We'll give you one colleague's name, and you find them a gift between ₹500 and ₹1,000.</p>
+      <a class="button" id="cta" href="#write">Write my letter</a>
+    </div>
+  </header>
+
+  <main id="write">
+    <form id="join" class="paper" novalidate>
+      <h2>Dear Santa,</h2>
+      <p class="line">
+        <label>My name is <input name="name" maxlength="80" autocomplete="name" required></label>
+        <label>and I work in <input name="dept" maxlength="80" autocomplete="organization-title" placeholder="department" list="depts" required></label>
+        <datalist id="depts"></datalist>
+      </p>
+      <fieldset class="wishes">
+            <legend>Between ₹500 and ₹1,000, I would love:</legend>
+            <ol>
+              <li><input name="wish1" maxlength="120" aria-label="Wish 1" placeholder="A good book" autocomplete="off"></li>
+              <li><input name="wish2" maxlength="120" aria-label="Wish 2" placeholder="Filter coffee" autocomplete="off"></li>
+              <li><input name="wish3" maxlength="120" aria-label="Wish 3" placeholder="Something for my desk" autocomplete="off"></li>
+              <li><input name="wish4" maxlength="120" aria-label="Wish 4" placeholder="" autocomplete="off"></li>
+              <li><input name="wish5" maxlength="120" aria-label="Wish 5" placeholder="" autocomplete="off"></li>
+            </ol>
+          </fieldset>
+          <label class="idea">Or just give my Santa an idea:
+            <textarea name="idea" rows="2" maxlength="400" placeholder="Anything with a plant in it"></textarea>
+          </label>
+      <label class="pin">My secret PIN <input name="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pin-hint" required></label>
+      <p class="hint" id="pin-hint">Any 4 digits. You'll need your name and this PIN to see whose Santa you are.</p>
+      <label id="code-row" class="code" hidden>Office code <input name="code" maxlength="60" autocomplete="off"></label>
+      <p class="yours">Yours,<br><span id="signature"></span></p>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="button" type="submit">Seal and send my letter</button>
+    </form>
+
+    <section id="sealed" class="sealed" hidden>
+      <div class="envelope" aria-hidden="true"><div class="env-letter"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal"></div></div>
+      <h2 class="foil" tabindex="-1">Your letter is on its way, <span id="sealed-name"></span></h2>
+      <p>Remember your PIN. Once names are drawn, come back here and open your page with your name and PIN to see whose Santa you are.</p>
+      <p><a id="open-page">Change my wishes</a></p>
+    </section>
+
+    <form id="open" class="paper small-paper" novalidate>
+      <h2 id="open-title">Already wrote your letter?</h2>
+      <p id="open-text">Open your page to change your wishes.</p>
+      <p id="changed" class="note" hidden>Someone left the draw, so one match has changed. If you already unwrapped your present, open your page and check again.</p>
+      <label class="field">Your name <input name="name" maxlength="80" autocomplete="name" required></label>
+      <label class="field">Your PIN <input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+      <label class="field" id="new-pin" hidden>Choose a new PIN <input name="newPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="button" type="submit">Open my page</button>
+      <p class="hint">Forgot your PIN? Ask the organiser to reset it. Enter the code they give you as your PIN.</p>
+    </form>
+
+    <section class="how">
+      <h2>How it goes</h2>
+      <ol>
+        <li>Everyone writes a letter with a few things they like.</li>
+        <li>Names are drawn at random. HR will email everyone when it's time to look.</li>
+        <li>Come back, unwrap your person's name and wish list, then shop in secret.</li>
+      </ol>
+      <p id="exchange" hidden></p>
+    </section>
+  </main>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

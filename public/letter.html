@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Secret Santa page</title>
+  <meta name="theme-color" content="#0b2f33">
+  <meta property="og:title" content="I.EVO Secret Santa">
+  <meta property="og:description" content="Write your wish list, draw one colleague, find them a gift between ₹500 and ₹1,000.">
+  <meta property="og:image" content="{{BASE}}/preview.jpg">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/elsie-swash-caps-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="night">
+  <div class="stars" aria-hidden="true"></div>
+  <nav><a class="brand" href="/">I.EVO</a></nav>
+  <main>
+    <section id="waiting" hidden>
+      <h1 class="foil">Santa has your letter, <span data-first></span></h1>
+      <p class="lead">Names haven't been drawn yet. When they are, a present will be waiting for you right here.</p>
+      <p class="lead" data-exchange hidden></p>
+      <form id="edit" class="paper" novalidate>
+        <h2>Your wishes</h2>
+        <fieldset class="wishes">
+            <legend>Between ₹500 and ₹1,000, I would love:</legend>
+            <ol>
+              <li><input name="wish1" maxlength="120" aria-label="Wish 1" placeholder="A good book" autocomplete="off"></li>
+              <li><input name="wish2" maxlength="120" aria-label="Wish 2" placeholder="Filter coffee" autocomplete="off"></li>
+              <li><input name="wish3" maxlength="120" aria-label="Wish 3" placeholder="Something for my desk" autocomplete="off"></li>
+              <li><input name="wish4" maxlength="120" aria-label="Wish 4" placeholder="" autocomplete="off"></li>
+              <li><input name="wish5" maxlength="120" aria-label="Wish 5" placeholder="" autocomplete="off"></li>
+            </ol>
+          </fieldset>
+          <label class="idea">Or just give my Santa an idea:
+            <textarea name="idea" rows="2" maxlength="400" placeholder="Anything with a plant in it"></textarea>
+          </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button" type="submit">Save my wishes</button>
+        <p id="saved" class="hint" role="status"></p>
+      </form>
+    </section>
+
+    <section id="wrapped" hidden>
+      <h1 class="foil">There’s a name in here for you, <span data-first></span></h1>
+      <p class="lead" id="rematched" hidden>Someone left the draw, so you have a new person.</p>
+      <button id="gift" type="button" aria-label="Unwrap your present">
+        <svg viewBox="0 0 240 250" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#e2ab45"/><stop offset=".5" stop-color="#fff0c4"/><stop offset="1" stop-color="#e2ab45"/></linearGradient></defs>
+          <ellipse cx="120" cy="238" rx="100" ry="9" fill="#05191b" opacity=".5"/>
+          <path fill="#a91c2c" d="M32 112H208V226Q208 236 198 236H42Q32 236 32 226Z"/>
+          <path fill="#8c1423" d="M32 112H208V126H32Z"/>
+          <rect x="104" y="112" width="32" height="124" fill="url(#g)"/>
+          <g fill="#f3c969" opacity=".75"><circle cx="58" cy="152" r="3"/><circle cx="82" cy="190" r="3"/><circle cx="54" cy="212" r="3"/><circle cx="162" cy="146" r="3"/><circle cx="188" cy="176" r="3"/><circle cx="160" cy="212" r="3"/></g>
+          <g class="lid">
+            <rect x="22" y="78" width="196" height="38" rx="5" fill="#c62a39"/>
+            <rect x="104" y="78" width="32" height="38" fill="url(#g)"/>
+            <path fill="url(#g)" d="M120 78C96 80 48 74 50 46C52 22 88 26 120 78C152 26 188 22 190 46C192 74 144 80 120 78Z"/>
+            <path fill="#b97f22" opacity=".6" d="M120 78C100 76 70 68 72 52C74 40 98 48 120 78C142 48 166 40 168 52C170 68 140 76 120 78Z"/>
+            <rect x="108" y="64" width="24" height="22" rx="7" fill="#f3c969"/>
+          </g>
+        </svg>
+        <span class="button">Unwrap it</span>
+      </button>
+      <p id="gift-error" role="alert"></p>
+    </section>
+
+    <section id="match" hidden>
+      <p class="lead">You are Secret Santa for</p>
+      <h1 class="foil" id="match-name" tabindex="-1"></h1>
+      <p class="lead" id="match-dept"></p>
+      <div class="paper list">
+        <h2>Their letter says</h2>
+        <ol id="match-wishes"></ol>
+        <p id="match-idea"></p>
+      </div>
+      <p class="lead">Spend between ₹500 and ₹1,000, and don't tell a soul.</p>
+      <p class="lead" data-exchange hidden></p>
+    </section>
+
+    <section id="lost" hidden>
+      <h1 class="foil">This letter went astray</h1>
+      <p class="lead" id="lost-text"></p>
+      <p><a href="/">Go to the front page</a></p>
+    </section>
+  </main>
+  <script type="module" src="/js/letter.js"></script>
+</body>
+</html>

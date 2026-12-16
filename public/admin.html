@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organiser, I.EVO Secret Santa</title>
+  <meta name="theme-color" content="#0b2f33">
+  <meta property="og:title" content="I.EVO Secret Santa">
+  <meta property="og:description" content="Write your wish list, draw one colleague, find them a gift between ₹500 and ₹1,000.">
+  <meta property="og:image" content="{{BASE}}/preview.jpg">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/elsie-swash-caps-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="night admin">
+  <nav><a class="brand" href="/">I.EVO</a></nav>
+  <main>
+    <section id="gate" class="paper" hidden>
+      <form id="login" novalidate>
+        <h1>Santa's workshop</h1>
+        <label>Organiser password <input name="password" type="password" autocomplete="current-password"></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section id="desk" class="paper" hidden>
+      <h1 id="title"></h1>
+      <p id="summary"></p>
+      <p id="notice" class="note" role="status" hidden></p>
+      <div class="desk-actions">
+        <button class="button" id="draw" type="button">Draw names</button>
+        <button class="quiet" id="reset" type="button" hidden>Start the draw over</button>
+        <button class="quiet" id="logout" type="button">Sign out</button>
+      </div>
+      <p id="empty" hidden>Nobody has joined yet. Share the front page link to get the first letters in.</p>
+      <div id="filter" hidden>
+        <label>Department <select id="dept"></select></label>
+        <label>Name <input id="search" type="search" placeholder="Search a name" autocomplete="off"></label>
+      </div>
+      <p id="none" hidden>Nobody matches. Try another department or a shorter part of the name.</p>
+      <ul id="people"></ul>
+      <p class="hint">Matches and wish lists are never shown here, so you can play too.</p>
+    </section>
+  </main>
+  <dialog id="confirm"><form method="dialog"><h2></h2><p></p><div><button class="button small" id="yes" value="yes">Yes</button><button class="quiet" id="no" value="no">Cancel</button></div></form></dialog>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
