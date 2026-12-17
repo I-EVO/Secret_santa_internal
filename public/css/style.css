@@ -90,14 +90,15 @@ main { position: relative; padding: 3.5rem 1.1rem 4rem; }
 .paper h1, .paper h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); color: var(--berry); margin-bottom: 1.1rem; }
 .paper a { color: var(--berry); }
 .paper :focus-visible { outline-color: #2f6b4b; }
-.paper input, .paper textarea { width: 100%; border: 0; border-bottom: 1.5px solid #8d9a95; border-radius: 0; background: transparent; color: #1d3f73; font: 400 1.1875rem/1.4 Kalam, cursive; padding: .3em .15em .12em; }
+.paper input, .paper textarea, .paper select { width: 100%; border: 0; border-bottom: 1.5px solid #8d9a95; border-radius: 0; background: transparent; color: #1d3f73; font: 400 1.1875rem/1.4 Kalam, cursive; padding: .3em .15em .12em; }
 .paper textarea { resize: vertical; display: block; }
+.paper select { appearance: none; -webkit-appearance: none; }
 .paper ::placeholder { color: #75817d; opacity: 1; }
-.paper input:focus, .paper textarea:focus { outline: 0; border-bottom-color: var(--berry); box-shadow: 0 1.5px 0 var(--berry); background: #f7ecd2; }
+.paper input:focus, .paper textarea:focus, .paper select:focus { outline: 0; border-bottom-color: var(--berry); box-shadow: 0 1.5px 0 var(--berry); background: #f7ecd2; }
 .paper [aria-invalid] { border-bottom-color: var(--berry); box-shadow: 0 1.5px 0 var(--berry); }
 .line { display: grid; gap: .5rem 1rem; grid-template-columns: 1fr 1fr; }
 .line label { display: flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
-.line input { min-width: 0; }
+.line input, .line select { min-width: 0; }
 .wishes, .idea, .pin, .code { margin-top: 1.7rem; display: block; }
 .wishes ol { margin-top: .3rem; padding-left: 1.5rem; }
 .wishes li { padding-left: .2rem; margin-top: .25rem; }

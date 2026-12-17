@@ -31,8 +31,62 @@
       <h2>Dear Santa,</h2>
       <p class="line">
         <label>My name is <input name="name" maxlength="80" autocomplete="name" required></label>
-        <label>and I work in <input name="dept" maxlength="80" autocomplete="organization-title" placeholder="department" list="depts" required></label>
-        <datalist id="depts"></datalist>
+        <label>and I work in
+          <select name="dept" required>
+            <option value="" disabled selected>Select your department</option>
+            <option>ADMINISTRATION</option>
+            <option>BDC</option>
+            <option>BOX PLANT</option>
+            <option>CIVIL</option>
+            <option>CNC</option>
+            <option>CONSULTANT</option>
+            <option>COST &amp; ESTIMATION</option>
+            <option>DESIGN</option>
+            <option>DISPATCH</option>
+            <option>ERP</option>
+            <option>F&amp;B</option>
+            <option>FACILITY_L</option>
+            <option>FINANCE</option>
+            <option>FIRE &amp; SAFETY</option>
+            <option>Founders Office</option>
+            <option>GLASS</option>
+            <option>HABUFA</option>
+            <option>HOUSEKEEPING</option>
+            <option>IN HOUSE MAINTENANCE</option>
+            <option>INSTALLATION</option>
+            <option>IT</option>
+            <option>LED</option>
+            <option>MAINTENANCE</option>
+            <option>MAINTENANCE_HVAC</option>
+            <option>MANAGEMENT</option>
+            <option>METAL</option>
+            <option>MMT</option>
+            <option>OEM</option>
+            <option>OUTDOOR FURNITURE</option>
+            <option>OUTDOOR PROTO TYPE</option>
+            <option>PACKAGING</option>
+            <option>PANEL WORKS</option>
+            <option>PANEL WORKS ASSEMBLY</option>
+            <option>PANEL WORKS SURFACE FINISH</option>
+            <option>PCD</option>
+            <option>PEOPLE OPERATIONS</option>
+            <option>PMC</option>
+            <option>PRINTING</option>
+            <option>PROCESS IMPROVEMENT &amp; DEVELOPMENT</option>
+            <option>PRODUCTION</option>
+            <option>PROTO-TYPE</option>
+            <option>QC</option>
+            <option>SKILL DEVELOPMENT</option>
+            <option>SMC</option>
+            <option>SOLID WOOD ASSEMBLY</option>
+            <option>SOLID WOOD MACHINING</option>
+            <option>SOLID WOOD SURFACE FINISH</option>
+            <option>STONE</option>
+            <option>SU</option>
+            <option>SUNDAY WAREHOUSE</option>
+            <option>UPHOLSTERY</option>
+          </select>
+        </label>
       </p>
       <fieldset class="wishes">
             <legend>Between ₹500 and ₹1,000, I would love:</legend>
@@ -60,6 +114,7 @@
       <h2 class="foil" tabindex="-1">Your letter is on its way, <span id="sealed-name"></span></h2>
       <p>Remember your PIN. Once names are drawn, come back here and open your page with your name and PIN to see whose Santa you are.</p>
       <p><a id="open-page">Change my wishes</a></p>
+      <p><a id="not-me" href="#write">Not you? Someone else can write a letter here.</a></p>
     </section>
 
     <form id="open" class="paper small-paper" novalidate>
