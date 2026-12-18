@@ -39,6 +39,7 @@ async function load() {
     const first = p.name.split(/\s+/)[0];
     document.querySelectorAll('[data-first]').forEach((n) => { n.textContent = first; });
     document.querySelectorAll('[data-exchange]').forEach((n) => { n.textContent = `Gift exchange: ${p.exchange}`; n.hidden = !p.exchange; });
+    $('#pin-box').hidden = false;
     if (p.drawn) {
       $('#rematched').hidden = !p.rematched;
       if (p.opened) return unwrap(false);
@@ -54,6 +55,28 @@ async function load() {
     show('lost');
   }
 }
+
+$('#change-pin-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#pin-form').hidden = !$('#pin-form').hidden;
+});
+$('#pin-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const button = $('button', form);
+  $('.form-error', form).hidden = true;
+  $('#pin-saved').textContent = '';
+  const pin = form.elements.pin.value.trim();
+  if (form.elements.pin2.value.trim() !== pin) {
+    return showError(form, { message: "The PINs don't match. Enter the same 4 digits twice.", field: 'pin2' });
+  }
+  button.disabled = true;
+  try {
+    await api(`/letter/${token}/pin`, 'POST', { pin });
+    form.reset();
+    $('#pin-saved').textContent = 'PIN updated. Use it next time you open your page.';
+  } catch (err) { showError(form, err); } finally { button.disabled = false; }
+});
 
 $('#edit').addEventListener('input', () => { $('#saved').textContent = ''; });
 $('#edit').addEventListener('submit', async (e) => {

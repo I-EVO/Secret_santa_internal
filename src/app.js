@@ -180,6 +180,17 @@ export function createApp(db, { adminPassword, joinCode = '', appUrl = '' }) {
     res.json({ ok: true });
   }));
 
+  // Knowing the private link is proof enough, the same as editing wishes: no need to re-enter the old PIN.
+  app.post('/api/letter/:token/pin', route(async (req, res) => {
+    limitOpen(req.ip);
+    const pin = clean(req.body?.pin, 10);
+    if (!/^\d{4}$/.test(pin)) throw new UserError(400, 'Choose a PIN with 4 digits.', 'pin');
+    const p = await byToken(db.query, req.params.token);
+    await db.query('UPDATE santa_people SET pin_hash = $1, pin_is_code = FALSE WHERE id = $2', [hashPin(pin), p.id]);
+    wrongPins.delete(p.name.toLowerCase());
+    res.json({ ok: true });
+  }));
+
   // A POST, so link previews in mail and chat apps can never unwrap a present.
   app.post('/api/letter/:token/unwrap', route(async (req, res) => {
     const p = await byToken(db.query, req.params.token);

@@ -83,6 +83,18 @@
       <p class="lead" id="lost-text"></p>
       <p><a href="/">Go to the front page</a></p>
     </section>
+
+    <div id="pin-box" hidden>
+      <p class="hint"><a id="change-pin-link" href="#">Change my PIN</a></p>
+      <form id="pin-form" class="paper small-paper" hidden novalidate>
+        <h2>Change your PIN</h2>
+        <label class="field">New PIN <input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+        <label class="field">Confirm new PIN <input name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button" type="submit">Update my PIN</button>
+        <p id="pin-saved" class="hint" role="status"></p>
+      </form>
+    </div>
   </main>
   <script type="module" src="/js/letter.js"></script>
 </body>
